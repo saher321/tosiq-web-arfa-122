@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import WebLayout from '../../layouts/WebLayout'
-import { MoreHorizontal, Plus } from 'lucide-react'
+import { MoreHorizontal, Pencil, Plus, Trash } from 'lucide-react'
 import axios from 'axios'
-import { CUSTOMERS_API } from '../../utils/server_apis.js'
+import { CUSTOMERS_API, DEL_CUSTOMER_API } from '../../utils/server_apis.js'
 import toast from 'react-hot-toast'
 import { Link } from 'react-router'
 
@@ -19,6 +19,22 @@ const Customers = () => {
                 toast.error(response.data.message)
             }
         } catch (error) {
+            console.log("Error:", error)
+        }
+    }
+
+    const handleDeleteCustomer = async (id) => {
+        if (!confirm("Delete this record permanently?")) return;
+        try {
+            const response = await axios.delete(`${DEL_CUSTOMER_API}/${id}`)
+            if (response.data.status == true){
+                toast.success(response.data.message)
+                setCustomers(response.data.customers)
+            } else {
+                toast.error(response.data.message)
+            }
+        } catch (error) {
+            toast.error("Internal server error")
             console.log("Error:", error)
         }
     }
@@ -69,9 +85,14 @@ const Customers = () => {
                                             {customer.address}
                                         </td>
                                         <td className="px-6 py-5">
-                                            <button className="text-slate-400 hover:text-blue-600">
-                                                <MoreHorizontal size={20} />
-                                            </button>
+                                            <div className='flex items-center gap-3'>
+                                                <Link to={`/customers/edit/${customer._id}`} className="text-slate-400 hover:text-blue-600">
+                                                    <Pencil size={20} />
+                                                </Link>
+                                                <button onClick={() => handleDeleteCustomer(customer._id)} className="cursor-pointer text-slate-400 hover:text-blue-600">
+                                                    <Trash size={20} />
+                                                </button>
+                                            </div>
                                         </td>
                                     </tr>
                                 ))}

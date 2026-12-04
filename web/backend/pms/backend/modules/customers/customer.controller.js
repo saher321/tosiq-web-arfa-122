@@ -55,3 +55,35 @@ export const addCustomer = async (req, res) => {
         console.log(error)
     }
 }
+
+export const deleteCutomer = async (req, res) => {
+    const { id } = req.params
+    if (!id) {
+        return res.send({
+            status: false,
+            message: "Customer id not found"
+        })
+    }
+
+    try {
+        const customer = await Customer.findByIdAndDelete({_id: id})
+
+        if (!customer) {
+            return res.send({
+                status: false,
+                message: "Customer not found!"
+            })
+        } else {
+            const customers = await Customer.find({})
+            return res.send({
+                status: true,
+                customers,
+                message: "Customer has been deleted"
+            })
+        }
+
+    } catch (error) {
+        console.log("Error:", error)
+    }
+
+}

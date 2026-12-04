@@ -115,3 +115,6 @@
 27 Nov, 2026 (Customer Add ui, api integration)
 	- https://www.youtube.com/watch?v=7A1ZMlSqrDA
 
+4 Dec, 2026 (Customer Deleting ui, api integration with validation)
+	- https://www.youtube.com/watch?v=GS2K8wkQsDk
+
