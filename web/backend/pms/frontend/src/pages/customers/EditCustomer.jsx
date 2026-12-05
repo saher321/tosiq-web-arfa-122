@@ -1,14 +1,56 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import WebLayout from '../../layouts/WebLayout.jsx'
-import { Link } from 'react-router'
+import { Link, useNavigate, useParams } from 'react-router'
 import { Users } from 'lucide-react'
 import { ActionButton, InputField } from '../../components/ComponentLibrary.jsx'
 import { useForm } from 'react-hook-form'
+import toast from 'react-hot-toast'
+import axios from 'axios'
+import { EDT_CUSTOMER_API, UPT_CUSTOMER_API } from '../../utils/server_apis.js'
 
 const EditCustomer = () => {
   const [loading, setLoading] = useState(false)
-  const { register, handleSubmit } = useForm()
+  const { register, handleSubmit, reset } = useForm()
+  const params = useParams()
+  const navigate = useNavigate()
 
+  const getEditCustomer = async () => {
+    try {
+      const response = await axios.get(`${EDT_CUSTOMER_API}/${params.id}`)
+      if (response.data.status == true) {
+        reset(response.data.customer)
+      } else {
+        toast.error(response.data.message)
+      }
+    } catch (error) {
+      toast.error("Internal server error")
+      console.error("Error", error)
+    }
+  }
+
+  const handleUpdateCustomer = async (data) => {
+    try {
+      setLoading(true)
+      const response = await axios.put(UPT_CUSTOMER_API, data)
+      if (response.data.status == true) {
+        toast.success(response.data.message)
+        navigate("/customers", {replace: true})
+      } else {
+        toast.error(response.data.error)
+      }
+    } catch (error) {
+      toast.error("Internal server error")
+      console.log("Error", error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    if (params.id) {
+      getEditCustomer()
+    }
+  },[params.id])
 
   return (
     <WebLayout>
@@ -21,7 +63,7 @@ const EditCustomer = () => {
           {/* Heading */}
           <div className='flex items-center justify-between p-5 md:p-6 border-b border-slate-100'>
             <div>
-              <h3 className='font-bold text-lg'>Edit Customer</h3>
+              <h3 className='font-bold text-lg'>Edit Customer [{params.id}]</h3>
               <p className='text-xs text-slate-400 mt-1'>
                 Update existing customer to your list
               </p>
@@ -39,6 +81,7 @@ const EditCustomer = () => {
           {/* Edit Customer Form */}
           <div className='p-5 md:p-6'>
             <form
+            onSubmit={handleSubmit(handleUpdateCustomer)}
               className='grid grid-cols-1 md:grid-cols-2 gap-5'
             >
               {/* Full Name */}
