@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import WebLayout from '../../layouts/WebLayout.jsx'
 import { Link, useNavigate } from 'react-router'
-import { Users, UserPlus } from 'lucide-react'
+import { Users } from 'lucide-react'
 import { ActionButton, InputField, SelectField } from '../../components/ComponentLibrary.jsx'
 import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
-import { C_NAMES_API } from '../../utils/server_apis.js'
+import { ADD_PROJECT_API, C_NAMES_API } from '../../utils/server_apis.js'
 import axios from 'axios'
 import { projectStatuses } from '../../utils/common.js'
 
@@ -15,23 +15,23 @@ const AddProject = () => {
   const { register, handleSubmit } = useForm()
   const navigate = useNavigate()
 
-  // const handleAddProject = async (data) => {
-  //   try {
-  //     setLoading(true)
-  //     const response = await axios.post(ADD_CUSTOMER_API, data)
-  //     if (response.data.status == true) {
-  //       toast.success(response.data.message)
-  //       navigate('/customers', { replace: true })
-  //     } else {
-  //       toast.error(response.data.message)
-  //     }
-  //   } catch (error) {
-  //     toast.error('Internal server error!')
-  //     console.log(error)
-  //   } finally {
-  //     setLoading(false)
-  //   }
-  // }
+  const handleAddProject = async (data) => {
+    try {
+      setLoading(true)
+      const response = await axios.post(ADD_PROJECT_API, data)
+      if (response.data.status == true) {
+        toast.success(response.data.message)
+        navigate('/projects', { replace: true })
+      } else {
+        toast.error(response.data.message)
+      }
+    } catch (error) {
+      toast.error('Internal server error!')
+      console.log(error)
+    } finally {
+      setLoading(false)
+    }
+  }
 
   const getCustomerNames = async () => {
     try {
@@ -55,9 +55,9 @@ const AddProject = () => {
   return (
     <WebLayout>
       <div className=''>
-        {/* Customer */}
+        {/* Project */}
         <section
-          id='customers'
+          id='projects'
           className='bg-white rounded-2xl border border-slate-100 shadow-sm mb-8'
         >
           {/* Heading */}
@@ -81,7 +81,7 @@ const AddProject = () => {
           {/* Add Customer Form */}
           <div className='p-5 md:p-6'>
             <form
-              // onSubmit={handleSubmit(handleAddProject)}
+              onSubmit={handleSubmit(handleAddProject)}
               className='grid grid-cols-12 gap-3'
             >
               <div className='col-span-6'>

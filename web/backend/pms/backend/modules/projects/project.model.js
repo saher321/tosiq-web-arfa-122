@@ -25,7 +25,7 @@ const projectSchema = new mongoose.Schema({
         require: true
     },
     notes: {
-        type: Text,
+        type: String,
         require: true
     },
 

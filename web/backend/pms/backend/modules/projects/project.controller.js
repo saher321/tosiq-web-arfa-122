@@ -1,4 +1,5 @@
 import Customer from "../customers/customer.model.js"
+import Project from './project.model.js'
 
 export const getCustomerNames = async (req, res) => {
     try {
@@ -8,11 +9,48 @@ export const getCustomerNames = async (req, res) => {
             text: c.fullName
         }))
 
-        return res.send({
-            status: true,
-            customerNames
-        })
+        if (customerNames.length > 0) {
+            return res.send({
+                status: true,
+                customerNames
+            })
+        } else {
+            return res.send({
+                status: false,
+                message: "No customers were found"
+            })
+        }
 
+    } catch (error) {
+        console.log("Error:", error)
+    }
+}
+
+export const addProject = async (req, res) => {
+    const { title, customer, status, startDate, deadLine, notes } = req.body
+    if (!title || !customer || !startDate || !deadLine) {
+        return res.send({
+            status: false,
+            message: "Fill important field"
+        })
+    }
+    try {
+        const projectObt = {
+            title, customer, status, startDate, deadLine, notes
+        }
+
+        const result = await Project.create(projectObt)
+        if (result) {
+            return res.send({
+                status: true,
+                message: "Project added successfull"
+            })
+        } else {
+            return res.send({
+                status: false,
+                message: "Failed to add project"
+            })
+        }
     } catch (error) {
         console.log("Error:", error)
     }
