@@ -5,14 +5,14 @@ export const getCustomerNames = async (req, res) => {
         const customers = await Customer.find({})
         const customerNames = customers.map((c) => ({
             id: c._id,
-            value: c.fullName
+            text: c.fullName
         }))
 
         return res.send({
             status: true,
             customerNames
         })
-        
+
     } catch (error) {
         console.log("Error:", error)
     }
