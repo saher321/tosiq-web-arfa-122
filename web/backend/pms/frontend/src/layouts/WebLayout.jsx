@@ -19,7 +19,7 @@ const WebLayout = ({children}) => {
   const logout = useAuth(state => state.logout)
 
   const menuItems = [
-    { name: "Dashboard", url: "/", icon: LayoutDashboard},
+    { name: "Dashboard", url: "/dashboard", icon: LayoutDashboard},
     { name: "Customers", url: "/customers", icon: Users },
     { name: "Projects", url: "/projects", icon: FolderKanban },
     { name: "Tasks", url: "/task", icon: CheckSquare },

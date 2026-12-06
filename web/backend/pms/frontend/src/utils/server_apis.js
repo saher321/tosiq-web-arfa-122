@@ -11,3 +11,6 @@ export const ADD_CUSTOMER_API       = BASE_URL + "/customers/add"
 export const DEL_CUSTOMER_API       = BASE_URL + "/customers/delete"
 export const EDT_CUSTOMER_API       = BASE_URL + "/customers/edit"
 export const UPT_CUSTOMER_API       = BASE_URL + "/customers/update"
+
+// project apis
+export const C_NAMES_API            = BASE_URL + '/projects/customer-names'

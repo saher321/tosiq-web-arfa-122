@@ -29,6 +29,38 @@ export const InputField = ({
     );
 };
 
+export const SelectField = ({
+    hint,
+    className = "", options = [],
+    ...otherProps
+}) => {
+    return (
+        <select
+            {...otherProps}
+            className={`
+        w-full px-4 py-3
+        text-sm text-gray-800
+        bg-white
+        border border-gray-300
+        rounded
+        outline-none
+        placeholder:text-gray-400
+        transition-all duration-200
+        hover:border-gray-400
+        focus:border-blue-500
+        ${className}
+      `}
+        >
+            { options.length == 0 && <option disabled>No options provided yet</option> }
+            {options.map((opt, i) => {
+                return (
+                    <option key={i} value={opt.id}>{opt.text}</option>
+                )
+            })}
+            </select>
+    );
+};
+
 
 export const ActionButton = ({ text, className, ...otherProps }) => {
     return (

@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import WebLayout from '../../layouts/WebLayout'
-import { Link, Pencil, Plus, Trash } from 'lucide-react'
+import { Pencil, Plus, Trash } from 'lucide-react'
+import { Link } from 'react-router'
 
 const Projects = () => {
     const [projects, setProjects] = useState([])
@@ -12,10 +13,10 @@ const Projects = () => {
                 <section id="customers" className="bg-white rounded-2xl border border-slate-100 shadow-sm mb-8">
                     <div className="flex items-center justify-between p-5 md:p-6 border-b border-slate-100">
                         <div>
-                            <h3 className="font-bold text-lg">Projects</h3>
+                            <h3 className="font-bold text-lg">Projects1</h3>
                             <p className="text-xs text-slate-400 mt-1">Manage your client project</p>
                         </div>
-                        <Link className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold">
+                        <Link to={'/projects/add'} className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold">
                             <Plus size={17} /> <span className="hidden sm:inline">New Project</span>
                         </Link>
                     </div>
