@@ -26,6 +26,18 @@ export const getCustomerNames = async (req, res) => {
     }
 }
 
+export const getProjects = async (req, res) => {
+    try {
+        const projects = await Project.find({}).populate("customer")
+        return res.send({
+            status: true,
+            projects
+        })
+    } catch (error) {
+        console.log("Error:", error)
+    }
+}
+
 export const addProject = async (req, res) => {
     const { title, customer, status, startDate, deadLine, notes } = req.body
     if (!title || !customer || !startDate || !deadLine) {

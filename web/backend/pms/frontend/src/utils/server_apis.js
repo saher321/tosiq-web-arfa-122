@@ -14,4 +14,5 @@ export const UPT_CUSTOMER_API       = BASE_URL + "/customers/update"
 
 // project apis
 export const C_NAMES_API            = BASE_URL + '/projects/customer-names'
+export const PROJECTS_API           = BASE_URL + '/projects'
 export const ADD_PROJECT_API        = BASE_URL + '/projects/add'

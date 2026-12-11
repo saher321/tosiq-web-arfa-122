@@ -2,9 +2,28 @@ import React, { useState } from 'react'
 import WebLayout from '../../layouts/WebLayout'
 import { Pencil, Plus, Trash } from 'lucide-react'
 import { Link } from 'react-router'
+import { useEffect } from 'react'
+import axios from 'axios'
+import { PROJECTS_API } from '../../utils/server_apis'
+import moment from 'moment';
 
 const Projects = () => {
     const [projects, setProjects] = useState([])
+
+    const getAllProjects = async () => {
+        try {
+            const response = await axios.get(PROJECTS_API)
+            if (response.data.status == true) {
+                setProjects(response.data.projects)
+            }
+        } catch (error) {
+            console.log("Error", error)
+        }
+    }
+
+    useEffect(() => {
+        getAllProjects()
+    }, [])
 
     return (
         <WebLayout>
@@ -13,7 +32,7 @@ const Projects = () => {
                 <section id="customers" className="bg-white rounded-2xl border border-slate-100 shadow-sm mb-8">
                     <div className="flex items-center justify-between p-5 md:p-6 border-b border-slate-100">
                         <div>
-                            <h3 className="font-bold text-lg">Projects1</h3>
+                            <h3 className="font-bold text-lg">Projects</h3>
                             <p className="text-xs text-slate-400 mt-1">Manage your client project</p>
                         </div>
                         <Link to={'/projects/add'} className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold">
@@ -30,41 +49,54 @@ const Projects = () => {
                                     <th className="px-6 py-4 font-semibold">Status</th>
                                     <th className="px-6 py-4 font-semibold">Start date</th>
                                     <th className="px-6 py-4 font-semibold">Deadline</th>
-                                    <th className="px-6 py-4 font-semibold">Notes</th>
                                     <th className="px-6 py-4 font-semibold">Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr className="border-t border-slate-100 hover:bg-slate-50">
-                                    <td className="px-6 py-5">
-                                        <p className="font-semibold text-sm">Project Title</p>
-                                    </td>
-                                    <td className="px-6 py-5 w-48">
-                                        <p className="font-semibold text-sm">Alex Martin</p>
-                                    </td>
-                                    <td className="px-6 py-5">
-                                        <p className="font-semibold text-sm">Active</p>
-                                    </td>
-                                    <td className="px-6 py-5">
-                                        2 Nov, 2026
-                                    </td>
-                                    <td className="px-6 py-5">
-                                        13 Mar, 2027
-                                    </td>
-                                    <td className="px-6 py-5">
-                                        Deploye on stagging first
-                                    </td>
-                                    <td className="px-6 py-5">
-                                        <div className='flex items-center gap-3'>
-                                            <Link className="text-slate-400 hover:text-blue-600">
-                                                <Pencil size={20} />
-                                            </Link>
-                                            <button className="cursor-pointer text-slate-400 hover:text-blue-600">
-                                                <Trash size={20} />
-                                            </button>
-                                        </div>
-                                    </td>
+                                { projects.length > 0 ? 
+                                projects.map((project, i) => {
+                                    return (
+                                        <tr key={i} className="border-t border-slate-100 hover:bg-slate-50">
+                                            <td className="px-6 py-5">
+                                                <p className="font-semibold text-sm">{project.title}</p>
+                                            </td>
+                                            <td className="px-6 py-5 w-48">
+                                                <p className="font-semibold text-sm">{project.customer?.fullName}</p>
+                                            </td>
+                                            <td className="px-6 py-5">
+                                                { project.status == "active" ? 
+                                                <span className="rounded p-1 text-blue-700 bg-blue-200 text-xs capitalize">{project.status}</span> : 
+                                                project.status == "pending" ? 
+                                                <span className="rounded p-1 text-yellow-700 bg-yellow-200 text-xs capitalize">{project.status}</span> :
+                                                project.status == "cancelled" ? 
+                                                <span className="rounded p-1 text-red-700 bg-red-200 text-xs capitalize">{project.status}</span> :
+                                                project.status == "completed" && 
+                                                <span className="rounded p-1 text-green-700 bg-green-200 text-xs capitalize">{project.status}</span>
+                                                }
+                                            </td>
+                                            <td className="px-6 py-5">
+                                                {moment(project.startDate).format('ll')}
+                                            </td>
+                                            <td className="px-6 py-5">
+                                                {moment(project.deadLine).format('ll')}
+                                            </td>
+                                            <td className="px-6 py-5">
+                                                <div className='flex items-center gap-3'>
+                                                    <Link className="text-slate-400 hover:text-blue-600">
+                                                        <Pencil size={20} />
+                                                    </Link>
+                                                    <button className="cursor-pointer text-slate-400 hover:text-blue-600">
+                                                        <Trash size={20} />
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    )
+                                }) :
+                                <tr>
+                                    <td colSpan={6}>No records were found</td>
                                 </tr>
+                                }
                             </tbody>
                         </table>
                     </div>
