@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Check, Gauge, History, Link2, Users } from "lucide-react";
+import { useAuth } from "../store/useAuth.js";
+import { Link } from "react-router";
 
 /*
   Fonts: add to index.html (or keep the @import below):
@@ -122,6 +124,8 @@ const PLANS = [
 ];
 
 export default function LandingPage() {
+
+  const isAuthenticated = useAuth(state => state.isAuthenticated)
   return (
     <div className="min-h-screen bg-[#F5F7F4] font-['IBM_Plex_Sans',sans-serif] text-[#0B1F18] antialiased">
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap');`}</style>
@@ -131,6 +135,10 @@ export default function LandingPage() {
           {BRAND}
         </a>
         <nav className="flex items-center gap-7 text-sm font-medium">
+          { isAuthenticated ? 
+          <Link className="hidden hover:underline md:block" to={'/dashboard'}>Dashboard</Link>:
+          <Link className="hidden hover:underline md:block" to={'/auth/login'}>Login</Link>
+          }
           <a href="#features" className={`hidden hover:underline md:block ${ring}`}>Features</a>
           <a href="#pricing" className={`hidden hover:underline md:block ${ring}`}>Pricing</a>
           <a href="#pricing" className={btnPrimary}>Start free trial</a>

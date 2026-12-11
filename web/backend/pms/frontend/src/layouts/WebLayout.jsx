@@ -16,6 +16,7 @@ import toast from "react-hot-toast";
 
 const WebLayout = ({children}) => {
   
+  const user = useAuth(state => state.user)
   const logout = useAuth(state => state.logout)
 
   const menuItems = [
@@ -75,8 +76,10 @@ const WebLayout = ({children}) => {
               className="w-10 h-10 rounded-full"
             />
             <div>
-              <p className="font-semibold text-sm">John Admin</p>
-              <p className="text-xs text-slate-400">Administrator</p>
+              <p className="font-semibold text-sm">{user.fullName}</p>
+              <p className="text-xs text-slate-400">
+                {user.isAdmin ? "Admin" : "Employee"}
+              </p>
             </div>
           </div>
         </div>
