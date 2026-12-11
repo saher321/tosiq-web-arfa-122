@@ -9,7 +9,6 @@ const projectSchema = new mongoose.Schema({
     customer: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Customer',
-        unique: true
     },
     status: {
         type: String,
