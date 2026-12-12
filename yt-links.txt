@@ -126,3 +126,6 @@
 
 11 Dec, 2026 (view ui , relation api integration)
 	- https://www.youtube.com/watch?v=LHpJJ5aC3vs
+
+12 Dec, 2026 (delete project by relation)
+	- https://www.youtube.com/watch?v=GNTU-iQmzAk
