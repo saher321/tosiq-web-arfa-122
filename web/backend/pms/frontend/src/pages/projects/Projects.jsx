@@ -4,8 +4,9 @@ import { Pencil, Plus, Trash } from 'lucide-react'
 import { Link } from 'react-router'
 import { useEffect } from 'react'
 import axios from 'axios'
-import { PROJECTS_API } from '../../utils/server_apis'
+import { DEL_PROJECT_API, PROJECTS_API } from '../../utils/server_apis'
 import moment from 'moment';
+import toast from 'react-hot-toast'
 
 const Projects = () => {
     const [projects, setProjects] = useState([])
@@ -18,6 +19,22 @@ const Projects = () => {
             }
         } catch (error) {
             console.log("Error", error)
+        }
+    }
+
+    const handleDeleteProject = async (id) => {
+        if (!confirm("Delete this project forever?")) return;
+        try {
+            const response = await axios.delete(`${DEL_PROJECT_API}/${id}`)
+            if (response.data.status == true) {
+                toast.success(response.data.message)
+                setProjects(response.data.projects)
+            } else {
+                toast.error(response.data.message)
+            }
+        } catch (error) {
+            toast.error("Internal server error, try again later!")
+            console.log("Error:", error)
         }
     }
 
@@ -85,7 +102,7 @@ const Projects = () => {
                                                     <Link className="text-slate-400 hover:text-blue-600">
                                                         <Pencil size={20} />
                                                     </Link>
-                                                    <button className="cursor-pointer text-slate-400 hover:text-blue-600">
+                                                    <button onClick={() => handleDeleteProject(project._id)} className="cursor-pointer text-slate-400 hover:text-blue-600">
                                                         <Trash size={20} />
                                                     </button>
                                                 </div>

@@ -3,7 +3,7 @@ import Project from './project.model.js'
 
 export const getCustomerNames = async (req, res) => {
     try {
-        const customers = await Customer.find({})
+        const customers = await Customer.find({}).select("_id fullName").lean()
         const customerNames = customers.map((c) => ({
             id: c._id,
             text: c.fullName
@@ -66,4 +66,36 @@ export const addProject = async (req, res) => {
     } catch (error) {
         console.log("Error:", error)
     }
+}
+
+export const deleteProject = async (req, res) => {
+    const { id } = req.params
+    if (!id) {
+        return res.send({
+            status: false,
+            message: "Project id not found"
+        })
+    }
+
+    try {
+        const project = await Project.findByIdAndDelete({_id: id})
+
+        if (!project) {
+            return res.send({
+                status: false,
+                message: "Project not found!"
+            })
+        } else {
+            const projects = await Project.find({}).populate("customer")
+            return res.send({
+                status: true,
+                projects,
+                message: "Project has been deleted"
+            })
+        }
+
+    } catch (error) {
+        console.log("Error:", error)
+    }
+
 }
