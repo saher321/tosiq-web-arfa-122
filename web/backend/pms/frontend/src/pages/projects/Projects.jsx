@@ -99,7 +99,7 @@ const Projects = () => {
                                             </td>
                                             <td className="px-6 py-5">
                                                 <div className='flex items-center gap-3'>
-                                                    <Link className="text-slate-400 hover:text-blue-600">
+                                                    <Link to={`/projects/edit/${project._id}`} className="text-slate-400 hover:text-blue-600">
                                                         <Pencil size={20} />
                                                     </Link>
                                                     <button onClick={() => handleDeleteProject(project._id)} className="cursor-pointer text-slate-400 hover:text-blue-600">

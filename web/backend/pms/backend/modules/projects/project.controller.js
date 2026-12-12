@@ -99,3 +99,29 @@ export const deleteProject = async (req, res) => {
     }
 
 }
+
+export const editProject = async (req, res) => {
+    const { id } = req.params
+    if (!id) {
+        return res.send({
+            status: false,
+            message: "Project id not found"
+        })
+    }
+    try {
+        const project = await Project.findById({_id: id})
+        if (!project) {
+            return res.send({
+                status: false,
+                message: "Project not found"
+            })
+        } else {
+            return res.send({
+                status: true,
+                project
+            })
+        }
+    } catch (error) {
+        console.log("Error:", error)
+    }
+}

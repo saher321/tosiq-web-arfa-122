@@ -13,6 +13,7 @@ import EditCustomer from './pages/customers/EditCustomer'
 import Projects from './pages/projects/Projects'
 import LandingPage from './pages/LandingPage'
 import AddProject from './pages/projects/AddProject'
+import EditProject from './pages/projects/EditProject'
 
 const App = () => {
   return (
@@ -26,8 +27,8 @@ const App = () => {
           <Route path='/auth/reset-password' element={<ResetPassword />} />
         </Route>
 
-          {/* public routes */}
-          <Route path='/' element={<LandingPage />} index/>
+        {/* public routes */}
+        <Route path='/' element={<LandingPage />} index/>
 
         {/* after login */}
         <Route element={<ProtectedRoutes />}>
@@ -38,6 +39,7 @@ const App = () => {
 
           <Route path='/projects' element={<Projects />}/>
           <Route path='/projects/add' element={<AddProject />}/>
+          <Route path='/projects/edit/:id' element={<EditProject />}/>
 
         </Route>
       </Routes>
