@@ -116,7 +116,7 @@ export const editProject = async (req, res) => {
                 message: "Project not found"
             })
         } else {
-            // 2026-12-11T00:00:00.000+00:00
+            // 2026-12-11T00:00:00.000+00:00 => 2026-12-11
             let sDate = projectObj.startDate.toISOString().split("T")[0]
             let dDate = projectObj.deadLine.toISOString().split("T")[0]
 
