@@ -130,3 +130,6 @@
 12 Dec, 2026 (delete project by relation, editable project screen with api)
 	1- https://www.youtube.com/watch?v=GNTU-iQmzAk
 	2- https://www.youtube.com/watch?v=oMzS9mUSqXk
+
+13 Dec, 2026 (date format in backend, update data with api integration)
+	- https://www.youtube.com/watch?v=smH6ll9Viww

@@ -109,16 +109,53 @@ export const editProject = async (req, res) => {
         })
     }
     try {
-        const project = await Project.findById({_id: id})
-        if (!project) {
+        const projectObj = await Project.findById({_id: id})
+        if (!projectObj) {
             return res.send({
                 status: false,
                 message: "Project not found"
             })
         } else {
+            // 2026-12-11T00:00:00.000+00:00
+            let sDate = projectObj.startDate.toISOString().split("T")[0]
+            let dDate = projectObj.deadLine.toISOString().split("T")[0]
+
+            const project = {
+                title: projectObj.title,
+                customer: projectObj.customer,
+                status: projectObj.status,
+                startDate: sDate,
+                deadLine: dDate,
+                notes: projectObj.notes,
+            }
             return res.send({
                 status: true,
                 project
+            })
+        }
+    } catch (error) {
+        console.log("Error:", error)
+    }
+}
+
+export const updateProject = async (req, res) => {
+    const { id, title, customer, status, startDate, deadLine, notes } = req.body
+    try {
+        const project = await Project.findByIdAndUpdate(
+            {_id: id}, 
+            { title, customer, status, startDate, deadLine, notes }, 
+            {new: true}
+        )
+
+        if (project) {
+            return res.send({
+                status: true,
+                message: "Project has been updated"
+            })
+        } else {
+            return res.send({
+                status: false,
+                message: "Failed to update project"
             })
         }
     } catch (error) {
