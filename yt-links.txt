@@ -133,3 +133,6 @@
 
 13 Dec, 2026 (date format in backend, update data with api integration)
 	- https://www.youtube.com/watch?v=smH6ll9Viww
+
+18 Dec, 2026 (middleware functionality implemented, ui valided from backend)
+	- https://www.youtube.com/watch?v=D0qcWct7O2Q
